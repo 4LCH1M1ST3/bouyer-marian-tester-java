@@ -5,7 +5,7 @@ import com.parkit.parkingsystem.model.Ticket;
 
 public class FareCalculatorService {
 
-    public void calculateFare(Ticket ticket){
+    public void calculateFare(Ticket ticket, boolean discount){
         if( (ticket.getOutTime() == null) || (ticket.getOutTime().before(ticket.getInTime())) ){
             throw new IllegalArgumentException("Out time provided is incorrect:"+ticket.getOutTime().toString());
         }
@@ -21,9 +21,13 @@ public class FareCalculatorService {
                     ticket.setPrice(0);
                     break;
                 }
-                else if (duration >= 0.50){
-                		ticket.setPrice((duration-0.50) * Fare.CAR_RATE_PER_HOUR);
+                else if ((duration >= 0.50) && (discount)){
+                		ticket.setPrice((duration-0.50) * Fare.CAR_RATE_PER_HOUR*0.95);
                 		break;
+                }
+                else if ((duration >= 0.50) && (!discount)) {
+                	    ticket.setPrice((duration-0.50) * Fare.CAR_RATE_PER_HOUR);
+                    break;
                 }
             }
             case BIKE: {
@@ -31,12 +35,19 @@ public class FareCalculatorService {
                     ticket.setPrice(0);
                     break;
             		}
-            		else if (duration >= 0.50) {
+            		else if ((duration >= 0.50) && (discount)) {
+            			ticket.setPrice((duration-0.50) * Fare.BIKE_RATE_PER_HOUR*0.95);
+            			break;
+            		}
+            		else if ((duration >= 0.50) && (!discount)) {
             			ticket.setPrice((duration-0.50) * Fare.BIKE_RATE_PER_HOUR);
             			break;
             		}
             }
             default: throw new IllegalArgumentException("Unkown Parking Type");
         }
+    }
+    public void calculateFare(Ticket ticket) {
+        	calculateFare(ticket, false);
     }
 }

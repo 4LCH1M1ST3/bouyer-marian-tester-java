@@ -7,7 +7,6 @@ import com.parkit.parkingsystem.model.Ticket;
 import com.parkit.parkingsystem.service.FareCalculatorService;
 import org.junit.jupiter.api.BeforeAll;
 import org.junit.jupiter.api.BeforeEach;
-import org.junit.jupiter.api.Disabled;
 import org.junit.jupiter.api.Test;
 
 import static org.junit.jupiter.api.Assertions.*;
@@ -18,6 +17,7 @@ public class FareCalculatorServiceTest {
 
     private static FareCalculatorService fareCalculatorService;
     private Ticket ticket;
+    private boolean discount;
 
     @BeforeAll
     private static void setUp() {
@@ -163,8 +163,7 @@ public class FareCalculatorServiceTest {
         ticket.setInTime(inTime);
         ticket.setOutTime(outTime);
         ticket.setParkingSpot(parkingSpot);
-        fareCalculatorService.calculateFare(ticket/*, discount*/);
-        //assertTrue(discount);
+        fareCalculatorService.calculateFare(ticket, true);
         assertEquals((1-0.50) * (Fare.CAR_RATE_PER_HOUR*0.95) , ticket.getPrice());
     }
     
@@ -178,8 +177,7 @@ public class FareCalculatorServiceTest {
         ticket.setInTime(inTime);
         ticket.setOutTime(outTime);
         ticket.setParkingSpot(parkingSpot);
-        fareCalculatorService.calculateFare(ticket/*, discount*/);
-        //assertTrue(discount);
+        fareCalculatorService.calculateFare(ticket, true);
         assertEquals((1-0.50) * (Fare.BIKE_RATE_PER_HOUR*0.95) , ticket.getPrice());
     }
 }
