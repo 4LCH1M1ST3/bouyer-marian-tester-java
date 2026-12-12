@@ -22,11 +22,11 @@ public class FareCalculatorService {
                     break;
                 }
                 else if ((duration >= 0.50) && (discount)){
-                		ticket.setPrice((duration-0.50) * Fare.CAR_RATE_PER_HOUR*0.95);
+                		ticket.setPrice((duration) * Fare.CAR_RATE_PER_HOUR*0.95);
                 		break;
                 }
                 else if ((duration >= 0.50) && (!discount)) {
-                	    ticket.setPrice((duration-0.50) * Fare.CAR_RATE_PER_HOUR);
+                	    ticket.setPrice((duration) * Fare.CAR_RATE_PER_HOUR);
                     break;
                 }
             }
@@ -36,11 +36,11 @@ public class FareCalculatorService {
                     break;
             		}
             		else if ((duration >= 0.50) && (discount)) {
-            			ticket.setPrice((duration-0.50) * Fare.BIKE_RATE_PER_HOUR*0.95);
+            			ticket.setPrice((duration) * Fare.BIKE_RATE_PER_HOUR*0.95);
             			break;
             		}
             		else if ((duration >= 0.50) && (!discount)) {
-            			ticket.setPrice((duration-0.50) * Fare.BIKE_RATE_PER_HOUR);
+            			ticket.setPrice((duration) * Fare.BIKE_RATE_PER_HOUR);
             			break;
             		}
             }
